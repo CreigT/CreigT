@@ -1,128 +1,47 @@
-# Terrence Creig
+# Terrence Creig | Cybersecurity & Secure AI Systems
 
-### AI Automation • Cybersecurity • Secure Systems • Business Technology
+**SNHU cybersecurity student | Defensive security learner | AI security builder | Founder, Creignificent LLC**
 
-I build practical software at the intersection of **artificial intelligence, cybersecurity, automation, and real-world business operations**.
+I am building hands-on skills in cybersecurity while developing AI applications and security-focused software. My current direction is **trusted execution, secure autonomy, zero-trust authorization, and verifiable systems**.
 
-I am a cybersecurity student at **Southern New Hampshire University (SNHU)** and the owner of **Creignificent LLC**. My work focuses on turning ideas into usable systems: AI applications, security tooling, business automation, agentic workflows, and public utility software.
+I document what I am learning, what I have implemented, and what has actually been tested. **A repository or prototype is not proof of production readiness.**
 
-My goal is simple: **build systems that work, secure them properly, and solve real problems.**
+## Cybersecurity journey
+- **Studying:** Python scripting, network fundamentals, defensive security, security testing, and cybersecurity ethics at SNHU.
+- **Practicing:** Authorized labs with Wireshark, Nmap, virtual machines, Linux, and local AI tools.
+- **Exploring:** Prompt-injection defense, human-in-the-loop approvals, least privilege, secure agent tooling, and audit evidence.
+- **Career direction:** Entry-level IT/cybersecurity opportunities and continued development in secure AI engineering.
 
----
+[Cybersecurity Journey](https://github.com/CreigT/Cybersecurity-journey) · [My security engineering standards](https://github.com/CreigT/Cybersecurity-journey/blob/main/docs/BUILD_STANDARDS.md) · [Python course labs](https://github.com/CreigT/SNHU-IT140-Python-Labs)
 
-## Featured Work
+## Featured security-focused repositories
+| Project | What it explores |
+| --- | --- |
+| [CyberGuard AI](https://github.com/CreigT/cyberguard-ai) | Local-first defensive source/log review, deterministic checks, optional local AI, human review, audit metadata. |
+| [WardenAI](https://github.com/CreigT/WardenAi) | AI workflow authorization and policy decisions; implementation and validation must be checked in its own repository. |
+| [God's Eye CyberOps](https://github.com/CreigT/gods-eye-view-cyberops) | Cybersecurity operations and understandable threat information. |
+| [Secure Stack AI](https://github.com/CreigT/secure-stack-ai-v1) | AI-assisted security event explanation. |
+| [AgentPassport](https://github.com/CreigT/agentpassport) | Local browser-based spending policy demonstration; **not** a real payment authorization service. |
+| [SNHU Python Labs](https://github.com/CreigT/SNHU-IT140-Python-Labs) | Coursework exercises and foundational Python programming. |
 
-### WardenAI
-Zero-trust control plane for AI and automated workflows with policy-based **ALLOW / REVIEW / DENY** decisions, approval gates, authentication, validation, and audit-oriented controls.
+## My engineering standards
+1. **Zero trust:** authenticate identities and authorize each sensitive operation server-side.
+2. **Least privilege:** scoped credentials, isolation, and deny-by-default policies.
+3. **Human control:** independent approval for consequential agent actions and authenticated halt/resume.
+4. **Defensive execution:** tool input schemas, bounded execution, safe cancellation, and audit forwarding.
+5. **Application security:** dependency review, authentication, authorization, data, and end-to-end testing.
+6. **Truth testing:** document actual build, security, deployment, monitoring, and user-journey evidence before claiming a project is live and verified.
 
-**Repository:** https://github.com/CreigT/WardenAi
+These are my **development requirements**, not a claim that every existing repository already implements them.
 
-### God's Eye CyberOps
-Cybersecurity operations project focused on translating threat intelligence into understandable, actionable security information.
+## Tools and technologies
+**Learning and labs:** Python, Linux, Wireshark, Nmap, virtual machines, VS Code, Ollama.  
+**Application development:** JavaScript, TypeScript, APIs, Next.js, GitHub, Vercel.  
+**Focus areas:** defensive security, AI-agent authorization, security automation, auditing, and secure system design.
 
-**Repository:** https://github.com/CreigT/gods-eye-view-cyberops
+## Why I build
+I operate Creignificent LLC and bring real operational problems into my software projects. My long-term goal is to connect practical engineering, cybersecurity, and responsible AI to build useful and trustworthy systems.
 
-### Persistent Multi-Agent Memory Fabric (PAMF)
-Shared memory architecture for multi-agent AI systems with structured operational memory, policy controls, and cross-agent continuity.
+**Learn → Build → Test → Verify → Improve**
 
-**Repository:** https://github.com/CreigT/Persistent-Multi-Agent-Memory-Fabric-PAMF-
-
-### SecureQuote Lite
-Secure AI-assisted quoting workflow built around controlled intake, AI processing, human approval, and business automation.
-
-**Repository:** https://github.com/CreigT/securequote-lite
-
-### TowFinder Method
-Public utility application designed to help users navigate official towing and vehicle-recovery resources.
-
-**Repository:** https://github.com/CreigT/TowFinderMethod  
-**Live:** https://towfinder-method.vercel.app/
-
-### AutoDoc AI
-AI documentation system designed to turn source code into structured technical documentation through extraction, explanation, validation, human review, and publishing workflows.
-
-**Repository:** https://github.com/CreigT/Auto_docAi
-
----
-
-## What I Work On
-
-- AI application development
-- AI agents and workflow orchestration
-- Security automation
-- Secure software architecture
-- Zero-trust authorization and approval controls
-- Business process automation
-- Python automation
-- API integrations
-- Authentication and authorization
-- Input validation and audit logging
-- Cloud and serverless applications
-- Practical cybersecurity labs and tooling
-
----
-
-## Technology
-
-**Languages:** Python, JavaScript, TypeScript  
-**Application Development:** Next.js, APIs, serverless workflows  
-**Cloud / Deployment:** Vercel, Firebase, GitHub  
-**Automation:** Google Workspace, Apps Script, Python  
-**AI:** AI APIs, local models, agentic workflows, structured AI pipelines  
-**Security:** least privilege, authorization gates, validation, audit logging, secure secret handling
-
----
-
-## Engineering Principles
-
-I try to build around a few consistent rules:
-
-- **Fail closed** when authorization or validation is uncertain.
-- Keep sensitive actions behind **human approval** when appropriate.
-- Treat authentication and authorization as separate security controls.
-- Validate external and AI-generated inputs before execution.
-- Keep secrets out of source control.
-- Build logging and auditability into important workflows.
-- Prefer working systems over impressive-looking demos.
-- Do not claim a capability that the implementation cannot prove.
-
----
-
-## Current Focus
-
-I am developing deeper expertise across:
-
-**AI Engineering → Security Automation → DevSecOps → AI Systems Architecture**
-
-I am especially interested in opportunities involving:
-
-- AI Automation Engineering
-- AI Application Development
-- Security Automation
-- DevSecOps
-- Cloud Automation
-- AI Systems Engineering
-- Solutions Engineering
-
----
-
-## Business + Technology
-
-As the owner of **Creignificent LLC**, I also use software and automation to solve operational problems in a real service business. That gives my technical work a practical constraint:
-
-> Technology should create measurable value, reduce friction, improve security, or automate meaningful work.
-
----
-
-## Learning in Public
-
-My GitHub also documents my continued development in cybersecurity, Python, AI engineering, and secure application architecture.
-
-**Cybersecurity Journey:** https://github.com/CreigT/Cybersecurity-journey  
-**AI Agent Lab:** https://github.com/CreigT/ai-agent-lab
-
----
-
-### Learn. Build. Secure. Deploy. Improve.
-
-**Sponsored by CREIGNIFICENT LLC.**
+*Sponsored by CREIGNIFICENT LLC.*
