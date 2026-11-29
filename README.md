@@ -6,6 +6,12 @@ I am building hands-on skills in cybersecurity while developing AI applications 
 
 I document what I am learning, what I have implemented, and what has actually been tested. **A repository or prototype is not proof of production readiness.**
 
+## Governance
+
+Master catalog and rulebook: [Creignificent-ai-agents-](https://github.com/CreigT/Creignificent-ai-agents-). Operational card: [docs/OPERATIONAL_CARD.md](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/docs/OPERATIONAL_CARD.md). Unified security layer card: [docs/SECURITY_LAYER_CARD.md](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/docs/SECURITY_LAYER_CARD.md).
+
+Every security and agent repo is required to follow the [card-as-gate rule](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/docs/CARD_GATE.md); compliance is tracked in the [registry](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/AGENTS.md) and enforced at promotion. At [`9aca71e`](https://github.com/CreigT/Creignificent-ai-agents-/commit/9aca71e8431f2db3f01f9ea141c7d2971e622ade), 2 of 41 entries have a card on file (`CARD_PRESENT: yes`): NetSentinel's card matches its code, and ScamShield's card is present but not yet matched to code. The other 39 have no card recorded.
+
 ## Cybersecurity journey
 - **Studying:** Python scripting, network fundamentals, defensive security, security testing, and cybersecurity ethics at SNHU.
 - **Practicing:** Authorized labs with Wireshark, Nmap, virtual machines, Linux, and local AI tools.
@@ -15,24 +21,31 @@ I document what I am learning, what I have implemented, and what has actually be
 [Cybersecurity Journey](https://github.com/CreigT/Cybersecurity-journey) · [My security engineering standards](https://github.com/CreigT/Cybersecurity-journey/blob/main/docs/BUILD_STANDARDS.md) · [Python course labs](https://github.com/CreigT/SNHU-IT140-Python-Labs)
 
 ## Featured security-focused repositories
-| Project | What it explores |
-| --- | --- |
-| [CyberGuard AI](https://github.com/CreigT/cyberguard-ai) | Local-first defensive source/log review, deterministic checks, optional local AI, human review, audit metadata. |
-| [WardenAI](https://github.com/CreigT/WardenAi) | AI workflow authorization and policy decisions; implementation and validation must be checked in its own repository. |
-| [God's Eye CyberOps](https://github.com/CreigT/gods-eye-view-cyberops) | Cybersecurity operations and understandable threat information. |
-| [Secure Stack AI](https://github.com/CreigT/secure-stack-ai-v1) | AI-assisted security event explanation. |
-| [AgentPassport](https://github.com/CreigT/agentpassport) | Local browser-based spending policy demonstration; **not** a real payment authorization service. |
-| [SNHU Python Labs](https://github.com/CreigT/SNHU-IT140-Python-Labs) | Coursework exercises and foundational Python programming. |
+| Project | What it explores | Governance status |
+| --- | --- | --- |
+| [NetSentinel](https://github.com/Creignificent/netsentinel) ([live](https://netsentinel-five.vercel.app)) | Free, read-only home network device inventory. | PRODUCTION · [CARD VERIFIED] at [`ff7ad98`](https://github.com/Creignificent/netsentinel/commit/ff7ad98fd03bb61839e8b01c2e4fa5fdadda1a25) |
+| [CyberGuard AI](https://github.com/CreigT/cyberguard-ai) | Local-first defensive source/log review, deterministic checks, optional local AI, human review, audit metadata. | [NOT IN REGISTRY] · [PRIVATE] |
+| [WardenAI](https://github.com/CreigT/WardenAi) | AI workflow authorization and policy decisions; implementation and validation must be checked in its own repository. | [NOT IN REGISTRY] |
+| [God's Eye CyberOps](https://github.com/CreigT/gods-eye-view-cyberops) | Cybersecurity operations and understandable threat information. | [NOT IN REGISTRY] · [PRIVATE] |
+| [Secure Stack AI](https://github.com/CreigT/secure-stack-ai-v1) | AI-assisted security event explanation. | [NOT IN REGISTRY] · [PRIVATE] |
+| [AgentPassport](https://github.com/CreigT/agentpassport) | Local browser-based spending policy demonstration; **not** a real payment authorization service. | [NOT IN REGISTRY] · [PRIVATE] |
+| [SNHU Python Labs](https://github.com/CreigT/SNHU-IT140-Python-Labs) | Coursework exercises and foundational Python programming. | [NOT IN REGISTRY] · [PRIVATE] |
+
+**Verification:** Visitors can verify any claim by opening the linked [operational card](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/docs/OPERATIONAL_CARD.md) and running the walkthrough in the [VERIFY](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/README.md#verify) section.
+
+Rows marked [PRIVATE] require access; those links return 404 without it. To request access, email [Creignificent@gmail.com](mailto:Creignificent@gmail.com).
 
 ## My engineering standards
-1. **Zero trust:** authenticate identities and authorize each sensitive operation server-side.
-2. **Least privilege:** scoped credentials, isolation, and deny-by-default policies.
-3. **Human control:** independent approval for consequential agent actions and authenticated halt/resume.
-4. **Defensive execution:** tool input schemas, bounded execution, safe cancellation, and audit forwarding.
-5. **Application security:** dependency review, authentication, authorization, data, and end-to-end testing.
-6. **Truth testing:** document actual build, security, deployment, monitoring, and user-journey evidence before claiming a project is live and verified.
 
-These are my **development requirements**, not a claim that every existing repository already implements them.
+The required standard is the seven zero-trust principles in the [unified security layer card](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/docs/SECURITY_LAYER_CARD.md). They are requirements, not a claim that every repository already enforces them. The card itself records each principle as currently partial.
+
+1. **Least-privilege access:** Agents get only the access a single action needs, never standing production credentials.
+2. **Role-based authorization:** Every privileged endpoint checks the caller's role, not just whether they're authenticated.
+3. **Input validation:** Every external input is validated, and anything unrecognized is denied.
+4. **Credential protection:** Secrets come only from environment or secret stores. They're never hardcoded, never returned to agents, and missing secrets fail closed.
+5. **Audit logging:** Every admit, review, credential access, execution and kill is logged durably and can't be tampered with.
+6. **Tenant data isolation:** One tenant's data, credentials and audit trail can never reach another tenant.
+7. **Human approval for sensitive actions:** Every ACT-level action needs explicit, per-action human approval (see [section 3](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/docs/SECURITY_LAYER_CARD.md#3-approval-flow)).
 
 ## Tools and technologies
 **Learning and labs:** Python, Linux, Wireshark, Nmap, virtual machines, VS Code, Ollama.  
@@ -44,4 +57,23 @@ I operate Creignificent LLC and bring real operational problems into my software
 
 **Learn → Build → Test → Verify → Improve**
 
+Descriptions reflect tested state as of the linked commit, not marketing.
+
 *Sponsored by CREIGNIFICENT LLC.*
+
+## Truth Test
+
+Re-checked on 29 November 2026 at 12:04 PM, America/Los_Angeles. Status markers come only from [`AGENTS.md` at `9aca71e8431f2db3f01f9ea141c7d2971e622ade`](https://github.com/CreigT/Creignificent-ai-agents-/blob/9aca71e8431f2db3f01f9ea141c7d2971e622ade/AGENTS.md), which was `main` HEAD when this draft was revised. That commit is later than `27c0ec8c9a262d001aee58c37d9236a53162180e` and corrects the ScamShield card fields.
+
+**Verified**
+- The registry has 41 numbered entries. Field lines only (not the prose mention of `CARD_PRESENT: no`) count as: `CARD_PRESENT: yes` on 2 entries, `CARD_PRESENT: no` on 39; `CARD_MATCHES_CODE: yes` on 1, `no` on 1, `n/a` on 39; `ZERO_TRUST_PROTOCOL: enforced` on 1, `unverified` on 40. NetSentinel (entry 41) is PRODUCTION, `CARD_PRESENT: yes`, `CARD_MATCHES_CODE: yes`, `ZERO_TRUST_PROTOCOL: enforced`, `CARD_VERIFIED_AT: ff7ad98fd03bb61839e8b01c2e4fa5fdadda1a25`. ScamShield (entry 27) is WORKING, `CARD_PRESENT: yes`, `CARD_MATCHES_CODE: no`, `ZERO_TRUST_PROTOCOL: unverified`, and still carries `DOWNGRADE_REVIEW`. CyberGuard AI, WardenAI, God's Eye CyberOps, Secure Stack AI, AgentPassport, and SNHU Python Labs do not appear in that file, so they remain [NOT IN REGISTRY].
+- Commit [`9aca71e8431f2db3f01f9ea141c7d2971e622ade`](https://github.com/CreigT/Creignificent-ai-agents-/commit/9aca71e8431f2db3f01f9ea141c7d2971e622ade) exists (HTTP 200). Commit [`ff7ad98fd03bb61839e8b01c2e4fa5fdadda1a25`](https://github.com/Creignificent/netsentinel/commit/ff7ad98fd03bb61839e8b01c2e4fa5fdadda1a25) exists (HTTP 200), and the [operational card at that commit](https://github.com/Creignificent/netsentinel/blob/ff7ad98fd03bb61839e8b01c2e4fa5fdadda1a25/docs/OPERATIONAL_CARD.md) exists (HTTP 200). The security layer card was added in [`79f910f6e8019b55ea0c5560f70bb7b1cb6e35be`](https://github.com/CreigT/Creignificent-ai-agents-/commit/79f910f6e8019b55ea0c5560f70bb7b1cb6e35be) and is unchanged at `9aca71e`.
+- Unauthenticated HTTP 200: [profile repo](https://github.com/CreigT/CreigT), [registry repo](https://github.com/CreigT/Creignificent-ai-agents-), [NetSentinel](https://github.com/Creignificent/netsentinel), [live site](https://netsentinel-five.vercel.app), [WardenAI](https://github.com/CreigT/WardenAi), [Cybersecurity Journey](https://github.com/CreigT/Cybersecurity-journey), and these files on `main` or the pinned commit: [OPERATIONAL_CARD.md](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/docs/OPERATIONAL_CARD.md), [CARD_GATE.md](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/docs/CARD_GATE.md), [SECURITY_LAYER_CARD.md](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/docs/SECURITY_LAYER_CARD.md) (this is the link added in Governance), [registry README](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/README.md), [AGENTS.md on main](https://github.com/CreigT/Creignificent-ai-agents-/blob/main/AGENTS.md), [AGENTS.md at `9aca71e`](https://github.com/CreigT/Creignificent-ai-agents-/blob/9aca71e8431f2db3f01f9ea141c7d2971e622ade/AGENTS.md), [BUILD_STANDARDS.md](https://github.com/CreigT/Cybersecurity-journey/blob/main/docs/BUILD_STANDARDS.md), and the current profile README commit [`445a1a4`](https://github.com/CreigT/CreigT/commit/445a1a4dedf7a4b8a9578ca8676285edd7b29e2c). The same governance files and the NetSentinel card also returned HTTP 200 from `raw.githubusercontent.com`. The registry README heading `## VERIFY` is present, so the `#verify` anchor is valid. The security layer card heading `## 3. Approval flow` is present, so the `#3-approval-flow` anchor is valid.
+- Unauthenticated HTTP 404: [CyberGuard AI](https://github.com/CreigT/cyberguard-ai), [God's Eye CyberOps](https://github.com/CreigT/gods-eye-view-cyberops), [Secure Stack AI](https://github.com/CreigT/secure-stack-ai-v1), [AgentPassport](https://github.com/CreigT/agentpassport), and [SNHU Python Labs](https://github.com/CreigT/SNHU-IT140-Python-Labs). Authenticated `gh api` confirms each of those five is a private, existing repository. WardenAI is public (`private=false`) and returned HTTP 200.
+- The seven principles in this README are copied from section 2 of `docs/SECURITY_LAYER_CARD.md` at `9aca71e` (principle name and rule text, in that order). Existing row descriptions were carried forward from the current profile README (commit `445a1a4`) and were previously checked against each repository's own README. The NetSentinel description is taken from `AGENTS.md` at `9aca71e`.
+- The live profile README at `445a1a4` has no email or contact route; the access email Creignificent@gmail.com was supplied directly by Terrence for this draft.
+
+**Not verified, or flagged**
+- WardenAI, AgentPassport, God's Eye CyberOps, Secure Stack AI, and CyberGuard AI still have no CONCEPT, WORKING, or PRODUCTION label here, because they are not in the registry. WardenAI's own repository contains a `docs/OPERATIONAL_CARD.md`; that file is not a registry entry. ScamShield is in the registry with a card on file that does not yet match code; it is not in the featured table because it is not in the live profile table and was not added in this revision.
+- The five private repository links will 404 for public visitors. They are kept and marked [PRIVATE] rather than dropped. The invitation to request access names Creignificent@gmail.com, supplied by Terrence on 29 November 2026 (not present in the live README at `445a1a4`).
+- This draft has not been committed or pushed. The live profile remains at `445a1a4dedf7a4b8a9578ca8676285edd7b29e2c`. No tests, scanners, or VERIFY walkthroughs were re-run for the individual projects. The card records all seven principles as currently partial; that status was not re-audited in this pass.
